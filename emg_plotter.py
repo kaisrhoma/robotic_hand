@@ -22,3 +22,12 @@ class EMGPlotter:
             self.buffers[i].append(values[i])
             self.lines[i].set_ydata(self.buffers[i])
         plt.pause(0.01)
+
+
+if __name__ == "__main__":
+    import random
+    plotter = EMGPlotter()
+
+    while True:
+        values = [random.randint(0, 4096) for _ in range(5)]
+        plotter.update(values)
